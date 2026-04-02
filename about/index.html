@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Historia de la Parroquia Católica [Nombre] · [Ciudad], [País]"/>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <title>Acerca de · Parroquia Católica [Nombre]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--blue:#1B4F8C;--blue-dark:#123566;--blue-light:#E8F0F7;--gold:#C9A84C;--gold-light:#F5E9C8;--white:#FAFAF8;--text:#1A1A1A;--muted:#6B7280;--border:#DDE3EC}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+    body{font-family:'Lato',sans-serif;background:var(--white);color:var(--text);font-size:16px;line-height:1.7}
+    h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2}a{color:inherit;text-decoration:none}
+    .navbar{background:rgba(27,79,140,.97);backdrop-filter:blur(8px);padding:.75rem 0;position:sticky;top:0;z-index:1000;border-bottom:2px solid var(--gold)}
+    .navbar-brand{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:#fff !important}
+    .navbar-brand .cross{color:var(--gold);margin-right:.4rem}
+    .nav-link{color:rgba(255,255,255,.88) !important;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.4rem .6rem !important;transition:color .2s}
+    .nav-link:hover,.nav-link.active-link{color:var(--gold) !important}
+    .navbar-toggler{border-color:rgba(255,255,255,.4)}.navbar-toggler-icon{filter:invert(1)}
+    .lang-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7);font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:3px;cursor:pointer;transition:all .2s}
+    .lang-btn:hover,.lang-btn.active{background:var(--gold);border-color:var(--gold);color:#fff}
+    .page-hero{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);padding:3.5rem 0 2.5rem;position:relative;overflow:hidden}
+    .page-hero::before{content:'✝';position:absolute;right:-1rem;top:-2rem;font-size:12rem;color:rgba(255,255,255,.04);font-family:serif}
+    .page-hero h1{color:#fff;font-size:clamp(2rem,5vw,3rem);margin-bottom:.4rem}
+    .page-hero .breadcrumb{background:transparent;padding:0;margin:0}
+    .page-hero .breadcrumb-item{font-size:.82rem;color:rgba(255,255,255,.55)}
+    .page-hero .breadcrumb-item a{color:rgba(255,255,255,.7)}.page-hero .breadcrumb-item a:hover{color:var(--gold)}
+    .page-hero .breadcrumb-item.active{color:rgba(255,255,255,.85)}
+    .page-hero .breadcrumb-item+.breadcrumb-item::before{color:rgba(255,255,255,.35)}
+    .gold-tag{display:inline-block;background:var(--gold);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 12px;border-radius:2px;margin-bottom:.8rem}
+    .main-content{max-width:800px;margin:0 auto;padding:4rem 1.5rem 6rem}
+    .main-content h2{font-size:2rem;color:var(--blue-dark);margin-top:3rem;margin-bottom:.9rem;border-left:4px solid var(--gold);padding-left:.85rem}
+    .main-content p{margin-bottom:1.1rem;font-size:1rem;line-height:1.8}
+    .main-content blockquote{border-left:3px solid var(--gold);padding:.75rem 1.25rem;background:var(--gold-light);border-radius:0 6px 6px 0;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin:1.5rem 0}
+    .timeline{position:relative;padding-left:2rem}
+    .timeline::before{content:'';position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:var(--border)}
+    .tl-item{position:relative;margin-bottom:2rem}
+    .tl-dot{position:absolute;left:-1.62rem;top:.3rem;width:14px;height:14px;background:var(--gold);border-radius:50%;border:2px solid var(--white)}
+    .tl-year{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:.2rem}
+    .tl-text{font-size:.95rem;color:var(--text)}
+    .info-card{background:var(--blue-light);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin-bottom:1.5rem}
+    .info-card h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--blue-dark);margin-bottom:.8rem}
+    .info-row{display:flex;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.9rem}
+    .info-row:last-child{border-bottom:none}
+    .info-label{color:var(--muted);min-width:120px;font-weight:700;font-size:.82rem}
+    .hero-img{width:100%;height:380px;object-fit:cover;border-radius:8px;box-shadow:0 16px 48px rgba(27,79,140,.18);margin-bottom:2.5rem}
+    .btn-gold{background:var(--gold);color:#fff;border:none;padding:10px 24px;font-weight:700;font-size:.84rem;letter-spacing:.07em;text-transform:uppercase;border-radius:3px;transition:background .2s;display:inline-block}
+    .btn-gold:hover{background:#b0912f;color:#fff}
+    footer{background:#0a1e3a;color:rgba(255,255,255,.7);padding:2.5rem 0 1.5rem}
+    .ft-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#fff;font-weight:700;margin-bottom:.4rem}
+    .ft-logo .cross{color:var(--gold);margin-right:.3rem}
+    footer ul{list-style:none;padding:0}footer ul li{margin-bottom:.3rem}
+    footer ul li a{font-size:.82rem;color:rgba(255,255,255,.6);transition:color .2s}footer ul li a:hover{color:var(--gold)}
+    .footer-divider{border-color:rgba(255,255,255,.1);margin:1.5rem 0 1rem}
+    .footer-bottom{font-size:.75rem;color:rgba(255,255,255,.4)}
+    .footer-bottom a{color:rgba(255,255,255,.5)}.footer-bottom a:hover{color:var(--gold)}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="/"><span class="cross">✝</span><span data-i18n="nav.brand">Parroquia [Nombre] · [Ciudad]</span></a>
+    <button class="navbar-toggler ms-auto me-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto gap-0">
+        <li class="nav-item"><a class="nav-link active-link" href="/about/"   data-i18n="nav.about">Acerca de</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#schedule" data-i18n="nav.schedule">Horario</a></li>
+        <li class="nav-item"><a class="nav-link" href="/news/"     data-i18n="nav.news">Noticias</a></li>
+        <li class="nav-item"><a class="nav-link" href="/gallery/"  data-i18n="nav.gallery">Galería</a></li>
+        <li class="nav-item"><a class="nav-link" href="/sermons/"  data-i18n="nav.sermons">Sermones</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#donate"   data-i18n="nav.donate">Donativo</a></li>
+        <li class="nav-item"><a class="nav-link" href="/#contact"  data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+        <div class="d-flex gap-1">
+          <button class="lang-btn active" onclick="setLang('es')">🇪🇸 ES</button>
+          <button class="lang-btn"        onclick="setLang('en')">🇬🇧 EN</button>
+          <button class="lang-btn"        onclick="setLang('ru')">🇷🇺 RU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="gold-tag" data-i18n="about.tag">Sobre la Parroquia</div>
+    <h1 data-i18n="about.title">Parroquia Católica [Nombre]</h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/" data-i18n="home">Inicio</a></li>
+      <li class="breadcrumb-item active" data-i18n="about.tag">Acerca de</li>
+    </ol></nav>
+  </div>
+</div>
+
+<div class="container">
+<div class="main-content">
+
+  <img src="/pexe.jpg" alt="Parroquia Católica [Nombre]" class="hero-img" loading="lazy" />
+
+  <!-- ══ ES CONTENT ══ -->
+  <div class="lang-content" id="lc-es">
+    <blockquote>"Venid, adoremos y postrémonos." — Salmo 95:6</blockquote>
+
+    <h2>Historia de la Parroquia</h2>
+    <p>La Parroquia Católica [Nombre] es una comunidad de fe romana al servicio de todos los fieles en [Ciudad], [País]. Nuestra iglesia acoge a católicos locales, inmigrantes y peregrinos de paso.</p>
+
+    <p>La parroquia fue fundada en [AÑO] y desde entonces ha crecido para convertirse en un centro espiritual y social de la comunidad católica de la región.</p>
+
+    <h2>Misión</h2>
+    <p>Nuestra misión es proclamar el Evangelio, celebrar los sacramentos y servir al prójimo a través de la obra de Cáritas. Somos una comunidad multilingüe donde todos son bienvenidos.</p>
+
+    <h2>Cronología</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">[AÑO]</div><div class="tl-text">Fundación de la parroquia. Primeras Misas celebradas en la comunidad.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">[AÑO+5]</div><div class="tl-text">Establecimiento del servicio de Cáritas parroquial.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Hoy</div><div class="tl-text">La parroquia sirve a fieles de múltiples naciones con Misas en varios idiomas.</div></div>
+    </div>
+
+    <h2>La Parroquia Hoy</h2>
+    <p>Hoy nuestra parroquia es una verdadera comunidad internacional: locales, inmigrantes y viajeros rezan juntos. Además de la vida litúrgica, la parroquia lleva a cabo una importante labor social a través del servicio de Cáritas.</p>
+  </div>
+
+  <!-- ══ EN CONTENT ══ -->
+  <div class="lang-content" id="lc-en" style="display:none;">
+    <blockquote>"Come, let us worship and bow down." — Psalm 95:6</blockquote>
+    <h2>History of the Parish</h2>
+    <p>The Catholic Parish [Name] is a Roman Catholic community serving all the faithful in [City], [Country]. Our church welcomes local Catholics, immigrants and pilgrims passing through.</p>
+    <p>The parish was founded in [YEAR] and has since grown into a spiritual and social center for the Catholic community of the region.</p>
+    <h2>Mission</h2>
+    <p>Our mission is to proclaim the Gospel, celebrate the sacraments and serve our neighbors through the work of Caritas. We are a multilingual community where everyone is welcome.</p>
+    <h2>Timeline</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">[YEAR]</div><div class="tl-text">Foundation of the parish. First Masses celebrated in the community.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">[YEAR+5]</div><div class="tl-text">Establishment of the parish Caritas service.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Today</div><div class="tl-text">The parish serves faithful from multiple nations with Masses in several languages.</div></div>
+    </div>
+    <h2>The Parish Today</h2>
+    <p>Today our parish is a truly international community: locals, immigrants and travelers pray together. In addition to liturgical life, the parish carries out important social work through the Caritas ministry.</p>
+  </div>
+
+  <!-- ══ RU CONTENT ══ -->
+  <div class="lang-content" id="lc-ru" style="display:none;">
+    <blockquote>"Придите, поклонимся и преклонимся." — Пс. 94:6</blockquote>
+    <h2>История прихода</h2>
+    <p>Католический приход [Название] — это римско-католическая община, служащая всем верующим в [Город], [Страна]. Наша церковь принимает местных католиков, иммигрантов и путников.</p>
+    <p>Приход был основан в [ГОД] и с тех пор вырос в духовный и социальный центр католической общины региона.</p>
+    <h2>Миссия</h2>
+    <p>Наша миссия — провозглашать Евангелие, совершать таинства и служить ближним через службу Каритас. Мы — многоязычная община, где рады всем.</p>
+    <h2>Хронология</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">[ГОД]</div><div class="tl-text">Основание прихода. Первые Мессы в общине.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">[ГОД+5]</div><div class="tl-text">Открытие приходской службы Каритас.</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Сегодня</div><div class="tl-text">Приход служит верующим разных национальностей, Мессы на нескольких языках.</div></div>
+    </div>
+    <h2>Приход сегодня</h2>
+    <p>Сегодня наш приход — подлинно международная община: местные жители, иммигранты и путники молятся вместе. Помимо литургической жизни, приход ведёт важную социальную работу через службу Каритас.</p>
+  </div>
+
+  <!-- Info card -->
+  <div class="info-card mt-4">
+    <h4>ℹ️ <span data-i18n="about.info_title">Información General</span></h4>
+    <div class="info-row"><span class="info-label" data-i18n="about.i_type">Tipo:</span> <span>Roman Catholic Parish</span></div>
+    <div class="info-row"><span class="info-label" data-i18n="about.i_loc">Ubicación:</span> <span>[Ciudad], [País]</span></div>
+    <div class="info-row"><span class="info-label" data-i18n="about.i_year">Fundada:</span> <span>[AÑO]</span></div>
+    <div class="info-row"><span class="info-label" data-i18n="about.i_diocese">Diócesis:</span> <span>[Nombre de la Diócesis]</span></div>
+    <div class="info-row"><span class="info-label" data-i18n="about.i_pastor">Párroco:</span> <span>P. [Nombre del Párroco]</span></div>
+    <div class="info-row"><span class="info-label" data-i18n="about.i_addr">Dirección:</span> <span>[Calle, Nº], [Ciudad]</span></div>
+    <div class="info-row"><span class="info-label">Email:</span> <span>parish@example.com</span></div>
+  </div>
+
+  <div class="d-flex gap-2 flex-wrap mt-4">
+    <a href="/gallery/" class="btn-gold" data-i18n="nav.gallery">Galería →</a>
+    <a href="/#contact" class="btn-gold" style="background:var(--blue);" data-i18n="nav.contact">Contacto →</a>
+  </div>
+</div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="row g-3 align-items-center">
+      <div class="col-md-4"><div class="ft-logo"><span class="cross">✝</span> Parroquia [Nombre]</div><p style="font-size:.8rem;">[Calle, Nº], [Ciudad]</p></div>
+      <div class="col-md-4"><ul>
+        <li><a href="/">← <span data-i18n="home">Inicio</span></a></li>
+        <li><a href="/news/"    data-i18n="nav.news">Noticias</a></li>
+        <li><a href="/gallery/" data-i18n="nav.gallery">Galería</a></li>
+        <li><a href="/sermons/" data-i18n="nav.sermons">Sermones</a></li>
+      </ul></div>
+      <div class="col-md-4" style="font-size:.8rem;color:rgba(255,255,255,.4);">
+        <a href="https://pilgrim.help" target="_blank" style="color:var(--gold);">✠ORDER OF CHRIST'S PILGRIMS✠</a>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+      <span>© 2026 Parroquia Católica [Nombre] · [Ciudad]</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const translations = {
+  es:{"nav.brand":"Parroquia [Nombre] · [Ciudad]","nav.about":"Acerca de","nav.schedule":"Horario","nav.news":"Noticias","nav.gallery":"Galería","nav.sermons":"Sermones","nav.donate":"Donativo","nav.contact":"Contacto","home":"Inicio","about.tag":"Sobre la Parroquia","about.title":"Parroquia Católica [Nombre]","about.info_title":"Información General","about.i_type":"Tipo:","about.i_loc":"Ubicación:","about.i_year":"Fundada:","about.i_diocese":"Diócesis:","about.i_pastor":"Párroco:","about.i_addr":"Dirección:"},
+  en:{"nav.brand":"[Parish Name] · [City]","nav.about":"About","nav.schedule":"Schedule","nav.news":"News","nav.gallery":"Gallery","nav.sermons":"Sermons","nav.donate":"Donate","nav.contact":"Contact","home":"Home","about.tag":"About the Parish","about.title":"Catholic Parish [Name]","about.info_title":"General Information","about.i_type":"Type:","about.i_loc":"Location:","about.i_year":"Founded:","about.i_diocese":"Diocese:","about.i_pastor":"Pastor:","about.i_addr":"Address:"},
+  ru:{"nav.brand":"Приход [Название] · [Город]","nav.about":"О приходе","nav.schedule":"Расписание","nav.news":"Новости","nav.gallery":"Галерея","nav.sermons":"Проповеди","nav.donate":"Пожертвовать","nav.contact":"Контакты","home":"Главная","about.tag":"О приходе","about.title":"Католический приход [Название]","about.info_title":"Общая информация","about.i_type":"Тип:","about.i_loc":"Местоположение:","about.i_year":"Основан:","about.i_diocese":"Епархия:","about.i_pastor":"Настоятель:","about.i_addr":"Адрес:"}
+};
+function setLang(lang){
+  document.documentElement.setAttribute('lang',lang);document.documentElement.setAttribute('data-lang',lang);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{if(b.textContent.toLowerCase().includes(lang))b.classList.add('active');});
+  const t=translations[lang]||translations.es;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(t[k])el.textContent=t[k];});
+  document.querySelectorAll('.lang-content').forEach(el=>el.style.display='none');
+  const lc=document.getElementById('lc-'+lang);if(lc)lc.style.display='block';
+  else document.getElementById('lc-es').style.display='block';
+  localStorage.setItem('parish-lang',lang);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const saved=localStorage.getItem('parish-lang')||'es';
+  setLang(['es','en','ru'].includes(saved)?saved:'es');
+});
+</script>
+</body>
+</html>

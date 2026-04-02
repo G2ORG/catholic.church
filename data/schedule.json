@@ -1,0 +1,40 @@
+{
+  "updated": "2026-04-03",
+  "rows": [
+    {
+      "day":   { "es": "Domingo",    "en": "Sunday",    "ru": "Воскресенье" },
+      "time":  "10:00",
+      "type":  { "es": "Misa",       "en": "Mass",      "ru": "Месса" },
+      "langs": ["ES", "EN"],
+      "note":  { "es": "Misa principal", "en": "Main Mass", "ru": "Главная Месса" }
+    },
+    {
+      "day":   { "es": "Domingo",    "en": "Sunday",    "ru": "Воскресенье" },
+      "time":  "18:00",
+      "type":  { "es": "Misa",       "en": "Mass",      "ru": "Месса" },
+      "langs": ["RU", "PL"],
+      "note":  { "es": "Misa vespertina", "en": "Evening Mass", "ru": "Вечерняя Месса" }
+    },
+    {
+      "day":   { "es": "Sábado",     "en": "Saturday",  "ru": "Суббота" },
+      "time":  "10:00",
+      "type":  { "es": "Misa",       "en": "Mass",      "ru": "Месса" },
+      "langs": ["ES"],
+      "note":  { "es": "—", "en": "—", "ru": "—" }
+    },
+    {
+      "day":   { "es": "Lun–Vie",    "en": "Mon–Fri",   "ru": "Пн–Пт" },
+      "time":  "08:00",
+      "type":  { "es": "Misa",       "en": "Mass",      "ru": "Месса" },
+      "langs": ["ES", "EN"],
+      "note":  { "es": "—", "en": "—", "ru": "—" }
+    },
+    {
+      "day":   { "es": "Sáb–Dom",    "en": "Sat–Sun",   "ru": "Сб–Вс" },
+      "time":  "09:30 · 17:30",
+      "type":  { "es": "Confesión",  "en": "Confession", "ru": "Исповедь" },
+      "langs": ["ES", "EN", "RU"],
+      "note":  { "es": "Antes de Misa", "en": "Before Mass", "ru": "Перед Мессой" }
+    }
+  ]
+}
